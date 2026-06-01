@@ -6,7 +6,9 @@ from passlib.context import CryptContext
 from app.config import settings
 
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Use a backend that avoids system bcrypt binary/version issues in some envs.
+# `pbkdf2_sha256` is widely available and doesn't have the 72-byte limit.
+pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
